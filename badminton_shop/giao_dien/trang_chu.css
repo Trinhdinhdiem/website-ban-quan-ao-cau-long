@@ -1,0 +1,1100 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Thanh trên cùng */
+.thanh-tren {
+    background: #171717;
+    color: white;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.thanh-tren a {
+    color: white;
+    margin-left: 15px;
+}
+
+/* Header */
+.dau-trang {
+    background: white;
+    padding: 22px 0;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    color: #d71920;
+    line-height: 1;
+}
+
+.logo-phu {
+    font-size: 13px;
+    font-weight: bold;
+    color: #222;
+    letter-spacing: 4px;
+}
+
+.o-tim-kiem {
+    border: 2px solid #d71920;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.o-tim-kiem input {
+    border: none;
+    box-shadow: none !important;
+}
+
+.nut-tim-kiem {
+    background: #d71920;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+}
+
+.gio-hang {
+    color: #d71920;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Menu */
+.menu-chinh {
+    background: #d71920;
+}
+
+.menu-chinh a {
+    display: block;
+    color: white;
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.menu-chinh a:hover {
+    background: #a90e14;
+}
+
+/* Banner */
+.banner {
+    min-height: 380px;
+    background: linear-gradient(
+        120deg,
+        #101010 35%,
+        #5c1015 75%,
+        #d71920
+    );
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 50px 0;
+}
+
+.banner h1 {
+    font-size: clamp(38px, 6vw, 75px);
+    font-weight: 900;
+    font-style: italic;
+}
+
+.banner p {
+    font-size: 18px;
+    color: #ddd;
+}
+
+.nut-mua-hang {
+    display: inline-block;
+    background: #d71920;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.nut-mua-hang:hover {
+    background: #b10f15;
+    color: white;
+}
+
+/* Chính sách */
+.chinh-sach {
+    background: white;
+    padding: 25px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.chinh-sach i {
+    font-size: 32px;
+    color: #d71920;
+}
+
+/* Tiêu đề */
+.tieu-de {
+    font-size: 27px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.tieu-de::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #d71920;
+    margin: 12px auto 0;
+}
+
+/* Danh mục */
+.the-danh-muc {
+    background: white;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 8px;
+    color: #222;
+    border: 1px solid #eee;
+    transition: 0.3s;
+    height: 100%;
+}
+
+.the-danh-muc i {
+    font-size: 40px;
+    color: #d71920;
+}
+
+.the-danh-muc:hover {
+    border-color: #d71920;
+    color: #d71920;
+    transform: translateY(-4px);
+}
+
+/* Sản phẩm */
+.the-san-pham {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.the-san-pham:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.anh-san-pham {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    padding: 15px;
+    background: white;
+}
+
+.khong-co-anh {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee;
+    color: #999;
+    font-size: 45px;
+}
+
+.thong-tin-san-pham {
+    padding: 18px;
+}
+
+.ten-thuong-hieu {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.ten-san-pham {
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 42px;
+    color: #222;
+}
+
+.gia-ban {
+    color: #d71920;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nut-chi-tiet {
+    display: block;
+    text-align: center;
+    background: #222;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 12px;
+}
+
+.nut-chi-tiet:hover {
+    background: #d71920;
+    color: white;
+}
+
+/* Footer */
+.chan-trang {
+    background: #171717;
+    color: #ccc;
+    padding: 45px 0 20px;
+    margin-top: 50px;
+}
+
+.chan-trang h5 {
+    color: white;
+    font-weight: bold;
+}
+
+.chan-trang a {
+    color: #ccc;
+}
+
+.chan-trang a:hover {
+    color: #f87171;
+}
+
+@media (max-width: 768px) {
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .menu-chinh a {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .banner {
+        min-height: 280px;
+    }
+
+    .anh-san-pham,
+    .khong-co-anh {
+        height: 200px;
+    }
+
+    .gia-ban {
+        font-size: 17px;
+    }
+
+}
+/* Banner trang chủ mới */
+.banner-moi {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: none;
+    display: block;
+    min-height: 0;
+}
+
+.banner-moi a {
+    display: block;
+    width: 100%;
+}
+
+.banner-moi img {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto;
+    margin: 0;
+}
+
+/* =========================
+   BANNER TRANG CHỦ
+========================= */
+
+.banner-moi {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #fff5f8;
+    overflow: hidden;
+}
+
+.banner-moi .anh-banner {
+    width: 100% !important;
+    height: clamp(180px, 31vw, 550px);
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.banner-moi .carousel-control-prev,
+.banner-moi .carousel-control-next {
+    width: 7%;
+}
+
+.banner-moi .carousel-control-prev-icon,
+.banner-moi .carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    background-size: 50%;
+    width: 45px;
+    height: 45px;
+}
+
+.banner-moi .carousel-indicators button {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    margin: 0 5px;
+}
+
+.banner-moi .carousel-indicators .active {
+    background-color: #e91e63;
+}
+
+/* Banner trên điện thoại */
+@media (max-width: 768px) {
+
+    .banner-moi .anh-banner {
+        height: auto;
+        aspect-ratio: 3 / 1;
+        object-fit: cover;
+    }
+
+    .banner-moi .carousel-control-prev-icon,
+    .banner-moi .carousel-control-next-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+}
+
+/* =================================
+   NÂNG CẤP GIAO DIỆN ĐẦU TRANG
+================================= */
+
+:root {
+    --mau-hong: #db2777;
+    --hong-dam: #be185d;
+    --hong-nhat: #fce7f3;
+    --mau-den: #18181b;
+}
+
+body {
+    background-color: #fff9fc;
+    font-family: Arial, sans-serif;
+}
+
+/* Phần đầu trang */
+header {
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+/* Logo */
+header .logo {
+    color: var(--mau-hong) !important;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+header .logo:hover {
+    color: var(--hong-dam) !important;
+}
+
+/* Thanh tìm kiếm */
+header .input-group {
+    border: 2px solid var(--mau-hong);
+    border-radius: 50px;
+    overflow: hidden;
+    background: white;
+}
+
+header input[type="text"],
+header input[type="search"] {
+    border: none;
+    padding: 13px 20px;
+    background: white;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+header input:focus {
+    outline: none;
+    box-shadow: none !important;
+}
+
+header .input-group button {
+    background: var(--mau-hong) !important;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    transition: 0.3s;
+}
+
+header .input-group button:hover {
+    background: var(--hong-dam) !important;
+}
+
+/* Giỏ hàng */
+.gio-hang {
+    color: var(--mau-hong) !important;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.gio-hang:hover {
+    background: var(--hong-nhat);
+    color: var(--hong-dam) !important;
+}
+
+.gio-hang i {
+    font-size: 25px;
+}
+
+/* Menu danh mục */
+.menu-chinh {
+    background: var(--mau-hong) !important;
+    box-shadow: 0 3px 10px rgba(219,39,119,0.15);
+}
+
+.menu-chinh a {
+    display: inline-block;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 16px 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.menu-chinh a:hover {
+    background: var(--hong-dam);
+    color: #ffffff !important;
+}
+
+.menu-chinh a::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 20%;
+    width: 60%;
+    height: 2px;
+    background: white;
+    transform: scaleX(0);
+    transition: 0.3s;
+}
+
+.menu-chinh a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Thông tin dịch vụ */
+.chinh-sach {
+    background: #ffffff;
+    border-bottom: 1px solid #fce7f3;
+}
+
+.chinh-sach i {
+    color: var(--mau-hong) !important;
+    transition: 0.3s;
+}
+
+.chinh-sach i:hover {
+    transform: translateY(-5px);
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 768px) {
+
+    header .logo {
+        font-size: 23px;
+    }
+
+    header .input-group {
+        margin: 12px 0;
+    }
+
+    .gio-hang {
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .menu-chinh .container {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .menu-chinh a {
+        font-size: 12px;
+        padding: 12px;
+        white-space: nowrap;
+    }
+
+}
+
+/* =========================
+   DANH MỤC SẢN PHẨM
+========================= */
+
+.khu-danh-muc {
+    padding: 65px 0;
+    background: #fff9fc;
+}
+
+.tieu-de-danh-muc {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tieu-de-danh-muc > span {
+    color: #db2777;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.tieu-de-danh-muc h2 {
+    color: #18181b;
+    font-size: 30px;
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.tieu-de-danh-muc p {
+    color: #71717a;
+    font-size: 15px;
+}
+
+.tieu-de-danh-muc::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #db2777;
+    border-radius: 10px;
+    margin: 18px auto 0;
+}
+
+/* Khung danh mục */
+.the-danh-muc-moi {
+    display: block;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #f3e8ee;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #18181b;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: all 0.35s ease;
+}
+
+/* Hiệu ứng khi di chuột */
+.the-danh-muc-moi:hover {
+    transform: translateY(-8px);
+    border-color: #f9a8d4;
+    box-shadow: 0 15px 35px rgba(219,39,119,0.15);
+}
+
+/* Khung ảnh */
+.khung-anh-danh-muc {
+    height: 240px;
+    padding: 20px;
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.khung-anh-danh-muc img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.the-danh-muc-moi:hover img {
+    transform: scale(1.08);
+}
+
+.khung-anh-danh-muc > i {
+    font-size: 65px;
+    color: #db2777;
+}
+
+/* Tên danh mục */
+.noi-dung-danh-muc {
+    text-align: center;
+    padding: 22px 10px;
+    background: #fff0f6;
+}
+
+.noi-dung-danh-muc h5 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #18181b;
+    margin-bottom: 10px;
+}
+
+.noi-dung-danh-muc span {
+    color: #db2777;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.noi-dung-danh-muc i {
+    margin-left: 5px;
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 768px) {
+
+    .khu-danh-muc {
+        padding: 35px 0;
+    }
+
+    .tieu-de-danh-muc h2 {
+        font-size: 23px;
+    }
+
+    .khung-anh-danh-muc {
+        height: 160px;
+        padding: 10px;
+    }
+
+    .noi-dung-danh-muc {
+        padding: 15px 5px;
+    }
+
+    .noi-dung-danh-muc h5 {
+        font-size: 14px;
+    }
+
+    .noi-dung-danh-muc span {
+        font-size: 11px;
+    }
+
+}
+
+/* =========================
+   GIAO DIỆN SẢN PHẨM MỚI
+========================= */
+
+.khu-san-pham {
+    padding: 65px 0;
+    background: #ffffff;
+}
+
+.khu-san-pham-noi-bat {
+    padding: 65px 0;
+    background: #fff0f6;
+}
+
+/* Thẻ sản phẩm */
+.the-san-pham-moi {
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #f0e5eb;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: all 0.35s ease;
+}
+
+.the-san-pham-moi:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(219,39,119,0.15);
+    border-color: #f9a8d4;
+}
+
+/* Hình ảnh sản phẩm */
+.khung-anh-san-pham {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    background: #fafafa;
+}
+
+.khung-anh-san-pham a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.khung-anh-san-pham img {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.the-san-pham-moi:hover img {
+    transform: scale(1.1);
+}
+
+/* Nhãn NEW và HOT */
+.nhan-san-pham {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    background: #db2777;
+    color: #ffffff;
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.anh-thay-the {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: #d4d4d8;
+}
+
+/* Thông tin sản phẩm */
+.noi-dung-san-pham {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.thuong-hieu-moi {
+    font-size: 11px;
+    font-weight: 800;
+    color: #888888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.ten-san-pham-moi {
+    color: #18181b;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    min-height: 48px;
+    overflow-wrap: anywhere;
+    margin-bottom: 10px;
+}
+
+.ten-san-pham-moi:hover {
+    color: #db2777;
+}
+
+/* Giá bán */
+.gia-san-pham-moi {
+    color: #db2777;
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.gia-san-pham-moi small {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Trạng thái tồn kho */
+.trang-thai-san-pham {
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Nút xem chi tiết */
+.nut-chi-tiet-moi {
+    display: block;
+    text-align: center;
+    background: #db2777;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 12px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: auto;
+    transition: all 0.3s ease;
+}
+
+.nut-chi-tiet-moi:hover {
+    background: #be185d;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(219,39,119,0.25);
+}
+
+.nut-chi-tiet-moi i {
+    margin-right: 5px;
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 768px) {
+
+    .khu-san-pham,
+    .khu-san-pham-noi-bat {
+        padding: 35px 0;
+    }
+
+    .khung-anh-san-pham {
+        height: 190px;
+    }
+
+    .noi-dung-san-pham {
+        padding: 12px;
+    }
+
+    .ten-san-pham-moi {
+        font-size: 14px;
+    }
+
+    .gia-san-pham-moi {
+        font-size: 16px;
+    }
+
+    .nut-chi-tiet-moi {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .nhan-san-pham {
+        top: 8px;
+        left: 8px;
+        font-size: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .the-san-pham-moi,
+    .khung-anh-san-pham img,
+    .nut-chi-tiet-moi {
+        transition: none;
+    }
+
+    .the-san-pham-moi:hover,
+    .the-san-pham-moi:hover img {
+        transform: none;
+    }
+}
+
+/* =========================
+   THƯƠNG HIỆU NỔI BẬT
+========================= */
+
+.khu-thuong-hieu {
+    padding: 65px 0;
+    background: #fff5f9;
+}
+
+.the-thuong-hieu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 220px;
+    padding: 30px 15px;
+    background: #ffffff;
+    border: 1px solid #f3e5ec;
+    border-radius: 18px;
+    text-align: center;
+    text-decoration: none;
+    color: #18181b;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.35s ease;
+}
+
+.the-thuong-hieu img {
+    width: 180px;
+    max-width: 100%;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    transition: 0.35s ease;
+}
+
+.the-thuong-hieu h5 {
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.the-thuong-hieu span {
+    color: #db2777;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.the-thuong-hieu:hover {
+    transform: translateY(-8px);
+    border-color: #f9a8d4;
+    box-shadow: 0 15px 35px rgba(219,39,119,0.15);
+}
+
+.the-thuong-hieu:hover img {
+    transform: scale(1.08);
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 768px) {
+
+    .khu-thuong-hieu {
+        padding: 35px 0;
+    }
+
+    .the-thuong-hieu {
+        min-height: 170px;
+        padding: 20px 10px;
+    }
+
+    .the-thuong-hieu img {
+        width: 120px;
+        height: 65px;
+    }
+
+    .the-thuong-hieu h5 {
+        font-size: 16px;
+    }
+
+    .the-thuong-hieu span {
+        font-size: 12px;
+    }
+}
+
+/* =========================
+   CHÂN TRANG MỚI
+========================= */
+
+.chan-trang-moi {
+    background: #18181b;
+    color: #d4d4d8;
+    padding: 60px 0 0;
+    border-top: 5px solid #db2777;
+}
+
+.logo-footer {
+    color: #f472b6;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.chan-trang-moi h5 {
+    color: #f472b6;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.chan-trang-moi p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.chan-trang-moi a {
+    display: block;
+    color: #d4d4d8;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 13px;
+    transition: 0.3s;
+}
+
+.chan-trang-moi a:hover {
+    color: #f472b6;
+    transform: translateX(5px);
+}
+
+.chan-trang-moi i {
+    color: #f472b6;
+    margin-right: 6px;
+}
+
+.thanh-toan-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.thanh-toan-footer span {
+    background: #ffffff;
+    color: #18181b;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ban-quyen {
+    margin-top: 40px;
+    padding: 22px 0;
+    border-top: 1px solid #3f3f46;
+    text-align: center;
+    font-size: 13px;
+    color: #a1a1aa;
+}
+
+/* Chân trang trên điện thoại */
+
+@media (max-width: 768px) {
+
+    .chan-trang-moi {
+        padding-top: 35px;
+    }
+
+    .logo-footer {
+        font-size: 22px;
+    }
+
+    .chan-trang-moi h5 {
+        font-size: 14px;
+    }
+
+    .chan-trang-moi a,
+    .chan-trang-moi p {
+        font-size: 13px;
+    }
+
+    .ban-quyen {
+        margin-top: 25px;
+        font-size: 12px;
+    }
+}
+
+
+
