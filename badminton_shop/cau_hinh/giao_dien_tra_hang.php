@@ -1,0 +1,56 @@
+<?php
+$id=filter_input(INPUT_GET,'id',FILTER_VALIDATE_INT);$prefix=$thAdmin?'../':'';
+if(empty($_SESSION['maBaoMat']))$_SESSION['maBaoMat']=bin2hex(random_bytes(32));
+try{
+ if(!$id&&$thAdmin){$list=kienQuery($ketNoi,'SELECT y.*,d.maDonHang FROM yeu_cau_tra_hang y JOIN don_hang d ON d.id=y.donHang_id ORDER BY (y.trangThai=\'ChoDuyet\') DESC,y.id DESC')->fetchAll(PDO::FETCH_ASSOC);}
+ else{$dh=thOrder($ketNoi,$id,$thAdmin);$requests=thRequests($ketNoi,$id);$items=(!$thAdmin&&in_array($dh['trangThai'],['HoanThanh','DangGiao'],true)&&thPayment($ketNoi,$dh))?thItems($ketNoi,$dh):[];}
+}catch(Throwable $e){http_response_code(404);exit('Không tìm thấy hoặc không thể xem đơn hàng.');}
+function thHidden($id,$rid=0){echo '<input type="hidden" name="id" value="'.(int)$id.'"><input type="hidden" name="yc" value="'.(int)$rid.'"><input type="hidden" name="maBaoMat" value="'.thE($_SESSION['maBaoMat']).'">';}
+function thProduct($r,$prefix){$img=thImage($r,$prefix);if($img)echo '<img class="product" src="'.thE($img).'" alt="">';echo '<div><strong>'.thE($r['tenSanPham']).'</strong><div class="muted">'.thE($r['mauSac']).' | Size '.thE($r['size']).'</div></div>';}
+?>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trả hàng / hoàn tiền</title>
+<style>
+*{box-sizing:border-box}body{font:15px Arial,sans-serif;margin:0;background:#fcf3f7;color:#24212a}header{background:<?= $thAdmin?'#172033':'#e91663' ?>;color:white;padding:20px;font-weight:bold}main{max-width:1000px;margin:auto;padding:20px}section{background:white;padding:20px;border-radius:12px;margin:16px 0;box-shadow:0 3px 16px #00000009}h1{font-size:24px}h2{font-size:19px}a{color:#d71560}button,.btn{display:inline-block;border:0;background:#e91663;color:white;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:bold;cursor:pointer}label{display:block;margin:12px 0 5px}input:not([type=checkbox]),textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font:inherit}input[type=number]{max-width:100px}.row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.product{width:76px;height:76px;object-fit:contain;border-radius:8px}.muted{color:#666;font-size:13px;margin:5px 0}.money{color:#e91663;font-weight:bold}.badge{padding:7px 10px;background:#fff0f5;color:#b51654;border-radius:6px}.proof{width:110px;height:110px;object-fit:cover;border-radius:8px}.line{border-top:1px solid #eee;padding:12px 0}.alert{background:#fff3cd;padding:12px;border-radius:8px}.ok{background:#e4f5ea;color:#166534;padding:15px;border-radius:8px}.right{margin-left:auto}form{margin:12px 0}small{color:#666}
+
+.timeline{list-style:none;margin:16px 0;padding:0}.timeline li{position:relative;display:flex;align-items:center;gap:13px;padding:0 0 20px;color:#777}.timeline li:last-child{padding-bottom:0}.timeline li:not(:last-child):before{content:"";position:absolute;left:13px;top:27px;bottom:0;width:2px;background:#e4e4e4}.timeline li.done:not(:last-child):before{background:#a7d8b8}.timeline .dot{flex:0 0 28px;width:28px;height:28px;border:2px solid #ddd;border-radius:100%;display:grid;place-items:center;background:white;z-index:1}.timeline .done .dot{background:#16834a;border-color:#16834a;color:white}.timeline .done{color:#166534}.timeline .current{font-weight:bold}.refund{text-align:center;padding:22px}.refund .amount{font-size:30px;font-weight:bold;margin:10px}.proof-card{display:flex;flex-direction:column;gap:7px;align-items:center;background:#fff3f7;padding:10px;border-radius:9px}.proof-card button{padding:6px 10px;font-size:13px}.proof{object-fit:contain;background:white;width:130px;height:130px}.proof-modal{border:0;border-radius:12px;max-width:90vw;max-height:92vh;padding:15px}.proof-modal::backdrop{background:#0009}.proof-modal img{display:block;max-width:80vw;max-height:75vh;object-fit:contain;margin:10px auto}.proof-modal button{display:block;margin:0 auto}.badge.success{background:#e4f5ea;color:#166534}
+</style><body><header>BADMINTON SHOP <?= $thAdmin?' — ADMIN':'' ?></header><main>
+<a href="<?= $thAdmin?($id?'chi_tiet_don_hang.php?id='.$id:'don_hang.php'):'don_hang_cua_toi.php' ?>">← Quay lại đơn hàng</a>
+<h1>Trả hàng / hoàn tiền</h1>
+<?php if(isset($_SESSION['thFlash'])): ?><p class="alert"><?= thE($_SESSION['thFlash']) ?></p><?php unset($_SESSION['thFlash']);endif;?>
+<?php if(isset($list)): ?>
+<section><h2>Danh sách yêu cầu</h2><?php foreach($list as $y): ?><div class="line row"><strong><?= thE($y['maYeuCau']) ?></strong><span><?= thE($y['maDonHang']) ?></span><span class="badge"><?= thE(thStatus($y['trangThai'])) ?></span><a class="right" href="?id=<?= (int)$y['donHang_id'] ?>">Xem chi tiết</a></div><?php endforeach;if(!$list)echo 'Chưa có yêu cầu.';?></section>
+<?php else: ?>
+<p>Mã đơn: <strong><?= thE($dh['maDonHang']) ?></strong></p>
+<?php if(!$thAdmin): ?>
+<section><h2>Gửi yêu cầu trả hàng</h2>
+<?php if(!array_filter($items,function($r){return $r['conTra']>0;})): ?><p>Chưa có sản phẩm đủ điều kiện trả hàng (đã thanh toán đầy đủ, giao thành công trong 7 ngày và còn số lượng chưa yêu cầu).</p>
+<?php else: ?><form method="post" enctype="multipart/form-data" action="xu_ly_tra_hang.php"><?php thHidden($id);?><input type="hidden" name="action" value="tao">
+<?php foreach($items as $r):if($r['conTra']<=0)continue;?>
+<div class="line row"><?php thProduct($r,$prefix);?><div class="right"><label>Số lượng trả (tối đa <?= $r['conTra'] ?>)</label><input type="number" min="0" max="<?= $r['conTra'] ?>" name="qty[<?= (int)$r['id'] ?>]" value="0"><div class="money">Giá mua: <?= thMoney($r['donGia']) ?></div></div></div>
+<?php endforeach;?>
+<label>Lý do</label><select name="reason"><?php foreach(['Sản phẩm bị lỗi','Giao sai sản phẩm','Sai màu hoặc kích thước','Không đúng mô tả','Lý do khác'] as $v):?><option><?= thE($v) ?></option><?php endforeach;?></select>
+<label>Mô tả</label><textarea name="note" required maxlength="2000" rows="3"></textarea><label>Ảnh minh chứng (1–3 ảnh, tối đa 5 MB/ảnh)</label><input type="file" name="anh[]" accept="image/jpeg,image/png,image/webp" multiple required>
+<p class="muted">Tiền hàng thực trả sau phân bổ giảm giá, không bao gồm phí giao hàng ban đầu. Số tiền được tính và hiển thị sau khi gửi.</p><button>Gửi yêu cầu</button></form><?php endif;?></section>
+<?php endif;?>
+<h2>Lịch sử yêu cầu</h2>
+<?php foreach($requests as $y):$rid=(int)$y['id'];$st=$y['trangThai'];$details=thDetails($ketNoi,$rid);?>
+<section id="yc<?= $rid ?>"><div class="row"><strong><?= thE($y['maYeuCau']) ?></strong><span class="badge right <?= $st==='DaHoanTien'?'success':'' ?>"><?= thE(thStatus($st)) ?></span></div>
+<div class="muted"><?= thE($y['ngayTao']) ?></div>
+<?php foreach($details as $r):?><div class="line row"><?php thProduct($r,$prefix);?><div class="right">Trả <?= (int)$r['soLuong'] ?> chiếc <div class="money"><?= thMoney($r['soTienHoan']) ?></div></div></div><?php endforeach;?>
+<p>Lý do: <?= thE($y['lyDo']) ?></p><p><?= nl2br(thE($y['moTa'])) ?></p>
+<h3>Hình ảnh minh chứng</h3>
+<div class="row"><?php foreach(kienQuery($ketNoi,'SELECT id,duongDan FROM hinh_anh_tra_hang WHERE yeuCau_id=?',[$rid])->fetchAll(PDO::FETCH_ASSOC) as $a): $aid=(int)$a['id'];$img=thProofData($a['duongDan']);?>
+<?php if($img): ?><div class="proof-card"><img class="proof" src="<?= thE($img) ?>" alt="Ảnh minh chứng"><button type="button" onclick="document.getElementById('proof<?= $aid ?>').showModal()">Phóng to ảnh</button></div><dialog class="proof-modal" id="proof<?= $aid ?>"><img alt="Ảnh minh chứng phóng to" src="<?= thE($img) ?>"><button type="button" onclick="this.closest('dialog').close()">Đóng ảnh</button></dialog>
+<?php else: ?><div class="alert">Không đọc được ảnh minh chứng đã lưu. Vui lòng kiểm tra thư mục ảnh riêng.</div><?php endif; ?>
+<?php endforeach;?></div>
+<?php if($y['phanHoi']):?><p class="alert">Phản hồi: <?= thE($y['phanHoi']) ?></p><?php endif;?>
+<?php if($y['maVanDon']):?><p>Gửi trả: <?= thE($y['donViVanChuyen'].' · '.$y['maVanDon']) ?></p><?php endif;?>
+<?php if($st==='DaHoanTien'):?><div class="ok refund"><strong>✓ Hoàn tiền thành công</strong><div class="amount"><?= thMoney($y['soTien']) ?></div><p>Chuyển khoản ngân hàng · Mã giao dịch: <?= thE($y['maGiaoDich']) ?></p><small><?= thE($y['ngayHoanTien']) ?></small></div><?php elseif($st!=='TuChoi'):?><p class="money">Số tiền dự kiến hoàn: <?= thMoney($y['soTien']) ?></p><?php endif;?>
+<?php if($st!=='TuChoi'): $steps=['ChoDuyet'=>['Đã gửi yêu cầu','ngayTao'],'ChoGuiHang'=>['Cửa hàng chấp nhận yêu cầu','ngayDuyet'],'DangTraHang'=>['Đã gửi trả sản phẩm','ngayGuiHang'],'ChoHoanTien'=>['Cửa hàng đã nhận và kiểm tra hàng','ngayNhanHang'],'DaHoanTien'=>['Hoàn tiền thành công','ngayHoanTien']];$pos=array_search($st,array_keys($steps),true);$i=0;?>
+<h3>Tiến trình xử lý</h3><ol class="timeline"><?php foreach($steps as $key=>[$label,$date]):$done=$pos!==false&&$i<=$pos;?><li class="<?= $done?'done':'' ?> <?= $key===$st?'current':'' ?>"><span class="dot"><?= $done?'✓':'○' ?></span><div><?= thE($label) ?><?php if($done&&!empty($y[$date])):?><div class="muted"><?= thE($y[$date]) ?></div><?php endif;?></div></li><?php $i++;endforeach;?></ol><?php endif;?>
+<?php if(!$thAdmin&&$st==='ChoGuiHang'):?><form method="post" action="xu_ly_tra_hang.php"><?php thHidden($id,$rid);?><input type="hidden" name="action" value="gui"><label>Đơn vị vận chuyển</label><input name="carrier" required maxlength="100"><label>Mã vận đơn</label><input name="tracking" required maxlength="100"><button>Xác nhận đã gửi trả hàng</button></form>
+<?php elseif($thAdmin&&$st==='ChoDuyet'):?><form method="post" action="xu_ly_tra_hang.php"><?php thHidden($id,$rid);?><label>Phản hồi (nếu duyệt, ghi địa chỉ và hướng dẫn gửi hàng)</label><textarea name="reply" required maxlength="1000"></textarea><button name="action" value="duyet">Chấp nhận trả hàng</button> <button name="action" value="tuchoi">Từ chối</button></form>
+<?php elseif($thAdmin&&$st==='DangTraHang'):?><form method="post" action="xu_ly_tra_hang.php"><?php thHidden($id,$rid);?><input type="hidden" name="action" value="nhan"><?php foreach($details as $r):?><label><?= thE($r['tenSanPham']) ?> — số lượng còn bán được</label><input type="number" min="0" max="<?= (int)$r['soLuong'] ?>" value="0" name="stock[<?= (int)$r['id'] ?>]" required><?php endforeach;?><label><input type="checkbox" name="received" value="1" required> Đã nhận đủ và kiểm tra tất cả sản phẩm yêu cầu</label><button>Xác nhận nhận hàng</button></form>
+<?php elseif($thAdmin&&$st==='ChoHoanTien'):?><form method="post" action="xu_ly_tra_hang.php"><?php thHidden($id,$rid);?><input type="hidden" name="action" value="hoan"><p class="alert">Liên hệ khách hàng qua kênh đã xác minh để thống nhất tài khoản nhận tiền; kiểm tra người nhận trước khi chuyển. Website chỉ ghi nhận giao dịch, không tự chuyển tiền.</p><label>Mã giao dịch chuyển khoản hoàn tiền thực tế</label><input name="ref" required maxlength="100"><label><input type="checkbox" name="paid" value="1" required> Đã chuyển đúng số tiền cho khách hàng và kiểm tra giao dịch</label><button>Xác nhận đã hoàn tiền</button></form><?php endif;?>
+</section><?php endforeach;if(!$requests)echo '<p>Chưa có yêu cầu.</p>';?>
+<?php endif;?></main></body></html>
