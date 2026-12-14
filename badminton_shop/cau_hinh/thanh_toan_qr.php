@@ -1,7 +1,7 @@
 <?php
 $cheDoThanhToanQR = 'MoPhong';
 
-$duongDanThanhToanQR = 'https://outlet-entering-listings-targets.trycloudflare.com';
+$duongDanThanhToanQR = 'https://cbs-pdf-oil-telling.trycloudflare.com';
 
 $thoiHanQR = 300;
 
